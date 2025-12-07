@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TQM Lernpfad</title>
+
+    <style>
+      body {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        min-height: 100%;
+      }
+      html {
+        height: 100%;
+      }
+
+      .main-container {
+        width: 100%;
+        min-height: 100%;
+        padding: 2% 0;
+      }
+
+      .content-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 5%;
+      }
+
+      .header {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 2em;
+        border-radius: 16px;
+        margin-bottom: 2em;
+        text-align: center;
+      }
+
+      .header h1 {
+        color: #ffffff;
+        font-size: 2.5em;
+        margin: 0 0 0.3em 0;
+      }
+
+      .header p {
+        color: #e0e7ff;
+        font-size: 1.2em;
+        margin: 0;
+      }
+
+      .welcome-section {
+        background: rgba(251, 191, 36, 0.15);
+        border: 2px solid #fbbf24;
+        padding: 2em;
+        border-radius: 12px;
+        margin-bottom: 2em;
+        color: #ffffff;
+      }
+
+      .welcome-section h2 {
+        color: #fbbf24;
+        margin-top: 0;
+      }
+
+      .name-input-section {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2em;
+        border-radius: 12px;
+        margin-bottom: 2em;
+      }
+
+      .name-input-section label {
+        display: block;
+        color: #fbbf24;
+        font-weight: bold;
+        margin-bottom: 0.5em;
+        font-size: 1.1em;
+      }
+
+      .name-input-section input {
+        width: 100%;
+        padding: 0.8em;
+        font-size: 1.1em;
+        border: 2px solid #fbbf24;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        box-sizing: border-box;
+      }
+
+      .name-input-section button {
+        margin-top: 1em;
+        background: #fbbf24;
+        color: #1e3c72;
+        border: none;
+        padding: 0.8em 2em;
+        font-size: 1.1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .name-input-section button:hover {
+        background: #f59e0b;
+        transform: translateY(-2px);
+      }
+
+      .name-input-section button:disabled {
+        background: rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.6);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .student-greeting {
+        background: rgba(251, 191, 36, 0.2);
+        padding: 1em 1.5em;
+        border-radius: 8px;
+        margin-bottom: 2em;
+        color: #ffffff;
+        font-size: 1.1em;
+        text-align: center;
+      }
+
+      .module {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 2em;
+        border-radius: 12px;
+        margin-bottom: 2em;
+        border: 2px solid rgba(251, 191, 36, 0.3);
+      }
+
+      .module h2 {
+        color: #fbbf24;
+        margin-top: 0;
+        font-size: 1.8em;
+      }
+
+      .module h3 {
+        color: #ffffff;
+        font-size: 1.3em;
+        margin-top: 1.5em;
+      }
+
+      .module p, .module ul, .module ol {
+        color: #ffffff;
+        line-height: 1.6;
+        font-size: 1.05em;
+      }
+
+      .module ul, .module ol {
+        padding-left: 1.5em;
+      }
+
+      .module li {
+        margin-bottom: 0.5em;
+      }
+
+      .task-box {
+        background: rgba(251, 191, 36, 0.15);
+        border: 3px dashed #fbbf24;
+        padding: 1.5em;
+        border-radius: 12px;
+        margin: 1.5em 0;
+      }
+
+      .task-box h4 {
+        color: #fbbf24;
+        margin-top: 0;
+        font-size: 1.2em;
+      }
+
+      .task-box input[type="text"] {
+        width: 100%;
+        padding: 0.8em;
+        font-size: 1em;
+        border: 2px solid #fbbf24;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.9);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        box-sizing: border-box;
+      }
+
+      .task-box button {
+        margin-top: 1em;
+        background: #fbbf24;
+        color: #1e3c72;
+        border: none;
+        padding: 0.7em 1.5em;
+        font-size: 1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .task-box button:hover:not(:disabled) {
+        background: #f59e0b;
+        transform: translateY(-2px);
+      }
+
+      .task-box button:disabled {
+        background: rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.6);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .task-completed {
+        background: rgba(34, 197, 94, 0.2);
+        border: 2px solid #22c55e;
+        padding: 1em;
+        border-radius: 8px;
+        color: #ffffff;
+        margin-top: 1em;
+      }
+
+      .info-box {
+        background: rgba(59, 130, 246, 0.2);
+        border-left: 4px solid #3b82f6;
+        padding: 1em 1.5em;
+        border-radius: 8px;
+        color: #ffffff;
+        margin: 1.5em 0;
+      }
+
+      .highlight-box {
+        background: rgba(251, 191, 36, 0.2);
+        border-left: 4px solid #fbbf24;
+        padding: 1em 1.5em;
+        border-radius: 8px;
+        color: #ffffff;
+        margin: 1.5em 0;
+      }
+
+      .export-section {
+        background: rgba(139, 92, 246, 0.2);
+        border: 2px solid #8b5cf6;
+        padding: 2em;
+        border-radius: 12px;
+        margin: 2em 0;
+        text-align: center;
+      }
+
+      .export-section h3 {
+        color: #c4b5fd;
+        margin-top: 0;
+      }
+
+      .export-section p {
+        color: #ffffff;
+        margin-bottom: 1.5em;
+      }
+
+      .export-section button {
+        background: #8b5cf6;
+        color: #ffffff;
+        border: none;
+        padding: 1em 2em;
+        font-size: 1.1em;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .export-section button:hover {
+        background: #7c3aed;
+        transform: translateY(-2px);
+      }
+
+      .progress-bar {
+        background: rgba(255, 255, 255, 0.2);
+        height: 30px;
+        border-radius: 15px;
+        overflow: hidden;
+        margin: 1em 0;
+      }
+
+      .progress-fill {
+        background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        height: 100%;
+        transition: width 0.5s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1e3c72;
+        font-weight: bold;
+      }
+
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #22c55e;
+        color: #ffffff;
+        padding: 1em 1.5em;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 2em;
+        }
+
+        .module {
+          padding: 1.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="content-wrapper">
+        <header class="header">
+          <h1 id="course-title">Total Quality Management (TQM)</h1>
+          <p id="instructor-info">Interaktiver Lernpfad für Blended Learning</p>
+        </header>
+
+        <div class="welcome-section">
+          <h2>Willkommen zum TQM-Lernpfad! 👋</h2>
+          <p>Dieser interaktive Lernpfad führt dich durch die wichtigsten Konzepte des Total Quality Management. Du wirst:</p>
+          <ul>
+            <li>Die Grundlagen von TQM kennenlernen</li>
+            <li>Die 6 Kernprinzipien verstehen</li>
+            <li>Praxisbeispiele analysieren</li>
+            <li>Dein Wissen durch interaktive Aufgaben vertiefen</li>
+          </ul>
+          <p><strong>Hinweis:</strong> Alle deine Antworten werden lokal im Browser gespeichert (solange die Seite geöffnet bleibt). Dein Dozent kann sie später exportieren.</p>
+        </div>
+
+        <div id="name-input-section" class="name-input-section">
+          <label for="student-name-input">Bitte gib deinen Namen ein, um zu starten:</label>
+          <input type="text" id="student-name-input" placeholder="z.B. Max Mustermann">
+          <button id="start-button" onclick="startLearning()">Lernpfad starten</button>
+        </div>
+
+        <div id="student-greeting" class="student-greeting hidden"></div>
+
+        <div id="learning-content" class="hidden">
+          <!-- Modul 1 -->
+          <div class="module">
+            <h2>📚 Modul 1: Was ist Qualität?</h2>
+            <p>Bevor wir über Total Quality Management sprechen, müssen wir verstehen, was "Qualität" überhaupt bedeutet.</p>
+            <div class="highlight-box">
+              <strong>DIN-Definition (vereinfacht):</strong><br>
+              „Qualität ist der Grad der Erfüllung von Anforderungen."
+            </div>
+            <h3>Zwei Perspektiven auf Qualität:</h3>
+            <p><strong>👤 Kundensicht:</strong> Produkt funktioniert, pünktliche Lieferung, Zuverlässigkeit, guter Service</p>
+            <p><strong>🏭 Unternehmenssicht:</strong> Minimaler Ausschuss, wenig Nacharbeit, Kosteneffizienz, positives Image</p>
+            <div class="task-box">
+              <h4>✏️ Aufgabe 1: Qualität in deinem Betrieb</h4>
+              <p>Beschreibe ein konkretes Beispiel aus deinem Betrieb oder Praktikum, wo Qualität eine wichtige Rolle spielt. Was bedeutet "gute Qualität" in diesem Beispiel?</p>
+              <input id="task-1" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-1">Antwort speichern</button>
+              <div id="task-1-status"></div>
+            </div>
+          </div>
+
+          <!-- Modul 2 -->
+          <div class="module">
+            <h2>📈 Modul 2: Die Entwicklung zum TQM</h2>
+            <p>Qualitätsmanagement hat sich über Jahrzehnte entwickelt:</p>
+            <ol>
+              <li><strong>Qualitätskontrolle:</strong> Am Ende prüfen, Ausschuss aussortieren</li>
+              <li><strong>Qualitätssicherung:</strong> Prüfpläne, Standards, Dokumentation</li>
+              <li><strong>Qualitätsmanagement:</strong> Qualität als Systemaufgabe</li>
+              <li><strong>Total Quality Management:</strong> Qualität als Unternehmensphilosophie</li>
+            </ol>
+            <div class="info-box">
+              <strong>Wichtig:</strong> TQM bedeutet, dass ALLE Mitarbeitenden in ALLEN Bereichen für Qualität verantwortlich sind – nicht nur die Qualitätsabteilung!
+            </div>
+            <div class="task-box">
+              <h4>✏️ Aufgabe 2: Entwicklungsstufe einordnen</h4>
+              <p>Wo würdest du deinen Betrieb auf dieser Entwicklungslinie einordnen (Stufe 1–4)? Begründe deine Einschätzung mit konkreten Beispielen.</p>
+              <input id="task-2" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-2">Antwort speichern</button>
+              <div id="task-2-status"></div>
+            </div>
+          </div>
+
+          <!-- Modul 3 -->
+          <div class="module">
+            <h2>🎯 Modul 3: Was ist TQM?</h2>
+            <h3>Definition: Total Quality Management</h3>
+            <ul>
+              <li><strong>Total:</strong> Alle Bereiche und alle Mitarbeitenden sind beteiligt</li>
+              <li><strong>Quality:</strong> Fokus auf Kundenzufriedenheit und Fehlervermeidung</li>
+              <li><strong>Management:</strong> Qualität wird geführt, geplant und ständig verbessert</li>
+            </ul>
+            <div class="highlight-box">
+              „TQM bedeutet: Alle machen Qualität, jeden Tag, in allen Prozessen."
+            </div>
+            <h3>Zentrale Ziele von TQM:</h3>
+            <ul>
+              <li>Erhöhung der Kundenzufriedenheit</li>
+              <li>Senkung von Fehlerkosten (Ausschuss, Nacharbeit, Reklamationen)</li>
+              <li>Stabile Prozesse statt Feuerwehr-Einsätze</li>
+              <li>Mitarbeiterzufriedenheit durch klare Abläufe</li>
+              <li>Wettbewerbsvorteil durch zuverlässige Qualität</li>
+            </ul>
+            <div class="task-box">
+              <h4>✏️ Aufgabe 3: TQM-Ziele bewerten</h4>
+              <p>Welches der TQM-Ziele findest du am wichtigsten für deinen Betrieb? Warum? Welche Herausforderungen siehst du bei der Umsetzung?</p>
+              <input id="task-3" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-3">Antwort speichern</button>
+              <div id="task-3-status"></div>
+            </div>
+          </div>
+
+          <!-- Modul 4 -->
+          <div class="module">
+            <h2>⭐ Modul 4: Die 6 Grundprinzipien von TQM</h2>
+            <h3>1. Kundenorientierung</h3>
+            <p>Kunde = externer Kunde UND interner Kunde (nächster Prozess im Unternehmen)</p>
+            <p><strong>Beispiel:</strong> Die Montage ist Kunde der Fertigung – sie braucht passgenaue Teile, rechtzeitig geliefert.</p>
+
+            <h3>2. Einbeziehung aller Mitarbeitenden</h3>
+            <p>Qualität ist nicht "Sache der QS-Abteilung". Mitarbeitende kennen Probleme am besten und müssen Fehler melden dürfen, ohne Angst.</p>
+
+            <h3>3. Prozessorientierung</h3>
+            <p>Prozess = Folge von Tätigkeiten mit Input → Output. TQM fragt: "Wo entstehen Fehler im Prozess?"</p>
+
+            <h3>4. Kontinuierliche Verbesserung (KVP)</h3>
+            <p>Nicht "Einmal-Projekt", sondern ständiges Verbessern. Viele kleine Schritte (Kaizen) statt nur große Sprünge. Werkzeug: PDCA-Zyklus (Plan-Do-Check-Act)</p>
+
+            <h3>5. Faktenbasierte Entscheidungen</h3>
+            <p>Messen, Auswerten, daraus lernen. Beispiele: Ausschussquote, Rüstzeiten, Stillstände, Reklamationshäufigkeit</p>
+
+            <h3>6. Verantwortung der Führung</h3>
+            <p>Führung muss Qualitätsbewusstsein vorleben, Ressourcen bereitstellen und Mitarbeitende beteiligen.</p>
+
+            <div class="task-box">
+              <h4>✏️ Aufgabe 4: Prinzipien anwenden</h4>
+              <p>Wähle ZWEI der 6 Prinzipien aus. Beschreibe für jedes Prinzip ein konkretes Beispiel, wie es in deinem Betrieb umgesetzt wird (oder umgesetzt werden könnte).</p>
+              <input id="task-4" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-4">Antwort speichern</button>
+              <div id="task-4-status"></div>
+            </div>
+          </div>
+
+          <!-- Modul 5 -->
+          <div class="module">
+            <h2>🔧 Modul 5: Praxisbeispiel aus der Zerspanung</h2>
+            <div class="highlight-box">
+              <strong>Ausgangssituation:</strong> Hohe Ausschussrate bei einer Welle (Passungsfehler)
+            </div>
+            <h3>TQM-Vorgehen (vereinfacht):</h3>
+            <ol>
+              <li><strong>Kundenanforderung klären:</strong> Toleranzen, Funktion der Welle verstehen</li>
+              <li><strong>Prozess analysieren:</strong> Maschine, Werkzeug, Spannmittel, Messmittel prüfen</li>
+              <li><strong>Mitarbeitende einbeziehen:</strong> Ursachen gemeinsam sammeln (z.B. Ishikawa-Diagramm)</li>
+              <li><strong>Verbesserungsmaßnahmen:</strong> Einstelllehre, Schulung, Checkliste einführen</li>
+              <li><strong>Ergebnis messen:</strong> Ausschussquote vor/nachher vergleichen</li>
+              <li><strong>Standard festlegen:</strong> Neue Arbeitsanweisung, regelmäßige Überprüfung</li>
+            </ol>
+            <div class="task-box">
+              <h4>✏️ Aufgabe 5: Eigenes Qualitätsproblem lösen</h4>
+              <p>Beschreibe ein konkretes Qualitätsproblem aus deinem Arbeitsbereich. Entwickle einen Lösungsansatz nach dem TQM-Vorgehen (mindestens 4 der 6 Schritte aus dem Beispiel).</p>
+              <input id="task-5" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-5">Antwort speichern</button>
+              <div id="task-5-status"></div>
+            </div>
+          </div>
+
+          <!-- Modul 6 -->
+          <div class="module">
+            <h2>💭 Modul 6: Reflexion und Ausblick</h2>
+            <h3>Nutzen von TQM:</h3>
+            <ul>
+              <li>Weniger Fehlerkosten</li>
+              <li>Stabilere Prozesse</li>
+              <li>Höhere Kundenzufriedenheit</li>
+              <li>Bessere Zusammenarbeit</li>
+              <li>Motiviertere Mitarbeitende</li>
+            </ul>
+            <h3>Hürden bei der Einführung:</h3>
+            <ul>
+              <li>Kulturänderung braucht Zeit</li>
+              <li>Widerstand gegen Veränderungen</li>
+              <li>Hoher Kommunikationsbedarf</li>
+              <li>Geduld erforderlich</li>
+              <li>Führung muss dahinterstehen</li>
+            </ul>
+            <div class="info-box">
+              <strong>Wichtig:</strong> „TQM ist ein Marathon, kein Sprint"
+            </div>
+            <div class="task-box">
+              <h4>✏️ Aufgabe 6: Persönliche Reflexion</h4>
+              <p>Was nimmst du persönlich aus diesem Lernpfad mit? Welche TQM-Idee möchtest du in deinem Arbeitsalltag umsetzen? Welche Hürden erwartest du dabei?</p>
+              <input id="task-6" type="text" placeholder="Deine Antwort hier...">
+              <button id="save-btn-6">Antwort speichern</button>
+              <div id="task-6-status"></div>
+            </div>
+          </div>
+
+          <!-- Fortschritt -->
+          <div class="module">
+            <h2>📊 Dein Fortschritt</h2>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="width: 0%">
+                0%
+              </div>
+            </div>
+            <p style="color: #ffffff; text-align: center;" id="progress-text">
+              Du hast 0 von 6 Aufgaben bearbeitet
+            </p>
+          </div>
+
+          <!-- Export -->
+          <div class="export-section">
+            <h3>🏫 Für Dozenten: Antworten exportieren</h3>
+            <p>Alle gespeicherten Antworten der Lernenden können hier als Textdatei heruntergeladen werden.</p>
+            <p id="export-info" style="font-size: 0.9em; color: #c4b5fd; margin-bottom: 1em;">
+              Anzahl gespeicherter Antworten: <strong id="answer-count">0</strong>
+            </p>
+            <button onclick="exportAllAnswers()">📥 Alle Antworten herunterladen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentStudentName = '';
+      let allData = [];
+
+      const defaultConfig = {
+        course_title: "Total Quality Management (TQM)",
+        instructor_info: "Interaktiver Lernpfad für Blended Learning"
+      };
+
+      function saveAnswer(studentName, taskId, taskTitle, answer) {
+        const existingIndex = allData.findIndex(
+          item => item.student_name === studentName && item.task_id === taskId
+        );
+
+        const dataEntry = {
+          student_name: studentName,
+          task_id: taskId,
+          task_title: taskTitle,
+          answer: answer,
+          completed_at: new Date().toISOString()
+        };
+
+        if (existingIndex !== -1) {
+          allData[existingIndex] = dataEntry;
+        } else {
+          allData.push(dataEntry);
+        }
+
+        updateAnswerCount();
+        updateProgress();
+      }
+
+      function updateAnswerCount() {
+        const answerCountElement = document.getElementById('answer-count');
+        if (answerCountElement) {
+          answerCountElement.textContent = allData.length;
+        }
+      }
+
+      function startLearning() {
+        const nameInput = document.getElementById('student-name-input');
+        const name = nameInput.value.trim();
+
+        if (!name) {
+          showToast('Bitte gib deinen Namen ein!', '#ef4444');
+          return;
+        }
+
+        currentStudentName = name;
+
+        document.getElementById('name-input-section').classList.add('hidden');
+        document.getElementById('learning-content').classList.remove('hidden');
+
+        const greeting = document.getElementById('student-greeting');
+        greeting.textContent = `Hallo ${name}! Viel Erfolg beim Lernen! 🚀`;
+        greeting.classList.remove('hidden');
+
+        updateProgress();
+        setupTaskButtons();
+      }
+
+      function setupTaskButtons() {
+        const tasks = [
+          { id: 'task-1', title: 'Aufgabe 1: Qualität in deinem Betrieb', btnId: 'save-btn-1' },
+          { id: 'task-2', title: 'Aufgabe 2: Entwicklungsstufe einordnen', btnId: 'save-btn-2' },
+          { id: 'task-3', title: 'Aufgabe 3: TQM-Ziele bewerten', btnId: 'save-btn-3' },
+          { id: 'task-4', title: 'Aufgabe 4: Prinzipien anwenden', btnId: 'save-btn-4' },
+          { id: 'task-5', title: 'Aufgabe 5: Eigenes Qualitätsproblem lösen', btnId: 'save-btn-5' },
+          { id: 'task-6', title: 'Aufgabe 6: Persönliche Reflexion', btnId: 'save-btn-6' }
+        ];
+
+        tasks.forEach(task => {
+          const button = document.getElementById(task.btnId);
+          if (button) {
+            button.addEventListener('click', () => {
+              const input = document.getElementById(task.id);
+              const answer = input.value.trim();
+
+              if (!answer) {
+                showToast('Bitte gib eine Antwort ein!', '#ef4444');
+                return;
+              }
+
+              button.disabled = true;
+              button.textContent = 'Speichere...';
+
+              saveAnswer(currentStudentName, task.id, task.title, answer);
+
+              button.disabled = false;
+              button.textContent = 'Antwort speichern';
+
+              const statusDiv = document.getElementById(`${task.id}-status`);
+              statusDiv.innerHTML = '<div class="task-completed">✅ Antwort gespeichert!</div>';
+              showToast('Antwort erfolgreich gespeichert!', '#22c55e');
+            });
+          }
+        });
+      }
+
+      function updateProgress() {
+        const studentTasks = allData.filter(item => item.student_name === currentStudentName);
+        const uniqueTasks = new Set(studentTasks.map(item => item.task_id));
+        const completedCount = uniqueTasks.size;
+        const totalTasks = 6;
+        const percentage = Math.round((completedCount / totalTasks) * 100);
+
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+
+        if (progressFill) {
+          progressFill.style.width = `${percentage}%`;
+          progressFill.textContent = `${percentage}%`;
+        }
+
+        if (progressText) {
+          progressText.textContent = `Du hast ${completedCount} von ${totalTasks} Aufgaben bearbeitet`;
+        }
+
+        studentTasks.forEach(task => {
+          const statusDiv = document.getElementById(`${task.task_id}-status`);
+          if (statusDiv && !statusDiv.innerHTML.includes('task-completed')) {
+            statusDiv.innerHTML = '<div class="task-completed">✅ Bereits bearbeitet</div>';
+          }
+        });
+      }
+
+      function exportAllAnswers() {
+        if (!allData || allData.length === 0) {
+          showToast('Noch keine Antworten vorhanden! Studierende müssen zuerst Aufgaben bearbeiten.', '#ef4444');
+          return;
+        }
+
+        let exportText = '='.repeat(80) + '\n';
+        exportText += 'TQM LERNPFAD - AUSWERTUNG ALLER ANTWORTEN\n';
+        exportText += '='.repeat(80) + '\n\n';
+        exportText += `Exportiert am: ${new Date().toLocaleString('de-DE')}\n`;
+        exportText += `Anzahl Antworten: ${allData.length}\n\n`;
+
+        const studentGroups = {};
+        allData.forEach(item => {
+          if (!studentGroups[item.student_name]) {
+            studentGroups[item.student_name] = [];
+          }
+          studentGroups[item.student_name].push(item);
+        });
+
+        const sortedStudents = Object.keys(studentGroups).sort();
+        exportText += `Anzahl Studierende: ${sortedStudents.length}\n\n`;
+
+        sortedStudents.forEach(studentName => {
+          exportText += '='.repeat(80) + '\n';
+          exportText += `STUDIERENDE/R: ${studentName}\n`;
+          exportText += '='.repeat(80) + '\n\n';
+
+          const tasks = studentGroups[studentName];
+          tasks.sort((a, b) => a.task_id.localeCompare(b.task_id));
+
+          tasks.forEach((task) => {
+            exportText += '-'.repeat(80) + '\n';
+            exportText += `${task.task_title}\n`;
+            exportText += '-'.repeat(80) + '\n';
+            exportText += `Bearbeitet am: ${new Date(task.completed_at).toLocaleString('de-DE')}\n\n`;
+            exportText += `ANTWORT:\n${task.answer}\n\n`;
+          });
+
+          exportText += '\n\n';
+        });
+
+        const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `TQM_Lernpfad_Auswertung_${new Date().toISOString().split('T')[0]}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`✅ Datei heruntergeladen! ${sortedStudents.length} Studierende, ${allData.length} Antworten`, '#8b5cf6');
+      }
+
+      function showToast(message, color) {
+        const existingToast = document.querySelector('.toast');
+        if (existingToast) {
+          existingToast.remove();
+        }
+
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        toast.style.background = color;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.remove();
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
